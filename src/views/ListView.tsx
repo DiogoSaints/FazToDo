@@ -82,7 +82,7 @@ function ProjectBody({ project, tasks, opts, data }: { project: Project; tasks: 
   return (
     <>
       {loose.length === 0 && sections.length === 0 && openCount === 0 && (
-        <EmptyState emoji="🗂️" title="Nenhuma tarefa por aqui" text="Adicione uma tarefa para começar este projeto." />
+        <EmptyState emoji="🗂️" title="Comece pequeno (ou sonhe grande)..." text="Projetos unem tarefas com um propósito em comum – de investimentos em negócios a tarefas de casa." />
       )}
       <section className="view-section">
         {loose.length > 0 && <TaskList tasks={ranked(loose, opts.sortBy)} sortable={sortable} />}
@@ -154,9 +154,9 @@ function TodayBody({ tasks, data }: { tasks: Task[]; data: AppData }) {
       </section>
       {overdue.length === 0 && todays.length === 0 &&
         (doneToday > 0 ? (
-          <EmptyState emoji="🎉" title="Hoje zero!" text="Você concluiu tudo o que tinha para hoje. Aproveite o resto do dia." />
+          <EmptyState emoji="🎉" title="Curta o seu dia" text="Aproveite o resto do dia e não se esqueça de compartilhar sua conquista do #HojeZero ↓" />
         ) : (
-          <EmptyState emoji="☀️" title="Seu dia está livre" text="Nenhuma tarefa para hoje. Adicione algo ou aproveite o descanso." />
+          <EmptyState emoji="☀️" title="O que você precisa fazer hoje?" text="Por padrão, as tarefas adicionadas aqui serão agendadas para hoje." />
         ))}
     </>
   );
@@ -301,8 +301,8 @@ export function ListView() {
           {result.tasks.length === 0 && !result.error && (
             <EmptyState
               emoji={route.name === 'inbox' ? '📥' : route.name === 'label' ? '🏷️' : '🧭'}
-              title={route.name === 'inbox' ? 'Entrada vazia' : 'Nenhuma tarefa encontrada'}
-              text={route.name === 'inbox' ? 'Capture ideias e tarefas aqui, organize depois.' : route.name === 'label' ? 'Nenhuma tarefa com esta etiqueta.' : 'Nenhuma tarefa corresponde a este filtro.'}
+              title={route.name === 'inbox' ? 'Anote agora, planeje depois' : route.name === 'label' ? 'Adicione esta etiqueta a algumas tarefas...' : 'Nenhuma tarefa nesse filtro no momento...'}
+              text={route.name === 'inbox' ? 'A Entrada é o seu lugar para adicionar tarefas. Esvazie sua mente agora, organize tudo quando estiver pronto(a) para isso.' : route.name === 'label' ? 'Toque em + para adicionar uma tarefa e ela automaticamente receberá a etiqueta.' : 'Toque no ícone dos três pontinhos para ajustar seu filtro ou edite algumas tarefas para que elas sejam filtradas corretamente.'}
             />
           )}
         </>
