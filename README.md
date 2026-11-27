@@ -13,7 +13,7 @@ o comportamento e a organização das telas vieram da análise, e todo o código
 | Permissões | notificações, alarmes exatos, localização (lembretes por geofence), microfone, contatos, biometria |
 | Temas | Todoist, Escuro, Moonstone, Tangerine, Dourado, Mirtilo, Couve, Lavanda, Framboesa (paletas lidas de `colors.xml`) |
 | Prioridades | p1 `#d1453b` · p2 `#eb8909` · p3 `#246fe0` · p4 `#999999` |
-| Karma | níveis em 500 / 2 500 / 5 000 / 7 500 / 10 000 / 20 000 / 30 000 pontos |
+| Karma | níveis em 500 / 2 500 / 5 000 / 7 500 / 10 000 / 20 000 / 50 000 pontos |
 
 ## O que foi recriado
 

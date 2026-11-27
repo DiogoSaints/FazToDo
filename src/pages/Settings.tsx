@@ -99,8 +99,8 @@ export function Settings() {
             })}
           </div>
         </div>
-        <Setting label="Início da semana">
-          <Segmented label="Início da semana" value={settings.weekStartsOn} options={[[0, 'Domingo'], [1, 'Segunda']]} onChange={(v) => update({ weekStartsOn: v })} />
+        <Setting label="Iniciar a semana em">
+          <Segmented label="Iniciar a semana em" value={settings.weekStartsOn} options={[[0, 'Domingo'], [1, 'Segunda']]} onChange={(v) => update({ weekStartsOn: v })} />
         </Setting>
         <Setting label="Formato de hora">
           <Segmented label="Formato de hora" value={settings.timeFormat24h ? '24' : '12'} options={[['24', '24h'], ['12', '12h']]} onChange={(v) => update({ timeFormat24h: v === '24' })} />
@@ -111,11 +111,11 @@ export function Settings() {
       </Section>
 
       <Section title="Produtividade">
-        <Setting label="Meta diária" hint="Tarefas concluídas por dia">
-          <input className="input num" type="number" min={0} max={999} aria-label="Meta diária" value={settings.dailyGoal} onChange={(e) => update({ dailyGoal: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} />
+        <Setting label="Objetivo diário" hint="Tarefas concluídas por dia">
+          <input className="input num" type="number" min={0} max={999} aria-label="Objetivo diário" value={settings.dailyGoal} onChange={(e) => update({ dailyGoal: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} />
         </Setting>
-        <Setting label="Meta semanal" hint="Tarefas concluídas por semana">
-          <input className="input num" type="number" min={0} max={9999} aria-label="Meta semanal" value={settings.weeklyGoal} onChange={(e) => update({ weeklyGoal: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} />
+        <Setting label="Objetivo semanal" hint="Tarefas concluídas por semana">
+          <input className="input num" type="number" min={0} max={9999} aria-label="Objetivo semanal" value={settings.weeklyGoal} onChange={(e) => update({ weeklyGoal: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} />
         </Setting>
         <Setting label="Dias de folga" hint="Não interrompem a sequência diária">
           <div className="chip-row">
@@ -129,7 +129,7 @@ export function Settings() {
             })}
           </div>
         </Setting>
-        <Setting label="Modo férias" hint="Pausa metas e sequências">
+        <Setting label="Modo férias" hint="Pausa objetivos e sequências">
           <input type="checkbox" className="switch" role="switch" aria-label="Modo férias" checked={settings.vacationMode} onChange={(e) => update({ vacationMode: e.target.checked })} />
         </Setting>
       </Section>

@@ -105,7 +105,7 @@ describe('karma', () => {
     expect(karmaLevel(0).level.name).toBe('Iniciante');
     expect(karmaLevel(500).level.name).toBe('Novato');
     expect(karmaLevel(20000).level.name).toBe('Grão-Mestre');
-    expect(karmaLevel(40000).next).toBeNull();
+    expect(karmaLevel(60000).next).toBeNull();
   });
 
   it('p1 completions are worth more than p4', () => {

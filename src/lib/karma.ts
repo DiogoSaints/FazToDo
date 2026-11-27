@@ -3,7 +3,7 @@ import type { ActivityEvent, KarmaEvent, Priority, Settings } from './types';
 
 /**
  * Karma levels, taken from the thresholds the original app documents in its strings
- * (Novice at 500, Master past 10 000, Grand Master at 20 000).
+ * (Novice at 500, Master at 10 000, Grand Master at 20 000, Enlightened past 50 000).
  */
 export interface KarmaLevel {
   index: number;
@@ -16,10 +16,10 @@ export const KARMA_LEVELS: KarmaLevel[] = [
   { index: 1, name: 'Novato', min: 500 },
   { index: 2, name: 'Intermediário', min: 2500 },
   { index: 3, name: 'Profissional', min: 5000 },
-  { index: 4, name: 'Especialista', min: 7500 },
+  { index: 4, name: 'Expert', min: 7500 },
   { index: 5, name: 'Mestre', min: 10000 },
   { index: 6, name: 'Grão-Mestre', min: 20000 },
-  { index: 7, name: 'Iluminado', min: 30000 },
+  { index: 7, name: 'Iluminado', min: 50000 },
 ];
 
 export function karmaLevel(points: number): { level: KarmaLevel; next: KarmaLevel | null; progress: number } {

@@ -40,10 +40,10 @@ export function Celebration() {
   if (!celebration) return null;
   const daily = celebration === 'daily';
   return (
-    <Modal onClose={() => uiActions.celebrate(null)} label="Meta atingida">
+    <Modal onClose={() => uiActions.celebrate(null)} label="Objetivo alcançado">
       <div className="celebrate">
         <div className="big" aria-hidden="true">🎉</div>
-        <h2 className="dialog-title">{daily ? 'Meta diária atingida!' : 'Meta semanal atingida!'}</h2>
+        <h2 className="dialog-title">{daily ? 'Objetivo diário alcançado!' : 'Objetivo semanal alcançado!'}</h2>
         <p className="dialog-text">
           Você ganhou +{daily ? KARMA_RULES.dailyGoal : KARMA_RULES.weeklyGoal} de Karma. Continue assim!
         </p>
@@ -65,11 +65,11 @@ export function UrgentOverlay() {
     if (urgent.length <= 1) stopAlarm();
   };
   return (
-    <div className="urgent-overlay" role="alertdialog" aria-label="Lembrete urgente">
+    <div className="urgent-overlay" role="alertdialog" aria-label="Lembretes urgentes">
       <div className="urgent-card">
         <div style={{ fontSize: 48 }} aria-hidden="true">⏰</div>
         <h2>{current.content}</h2>
-        <p>Lembrete urgente</p>
+        <p>Lembretes urgentes</p>
         <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
           <button type="button" className="btn" onClick={() => { actions.completeTask(current.taskId); finish(); }}>Concluir</button>
           <button type="button" className="btn" onClick={() => { snoozeReminder(current.taskId, 10); finish(); }}>Adiar 10 min</button>

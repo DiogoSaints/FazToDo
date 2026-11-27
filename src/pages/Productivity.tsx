@@ -10,10 +10,10 @@ type Tab = 'daily' | 'weekly' | 'karma';
 
 const REASONS: Record<KarmaReason, string> = {
   add: 'Você adicionou tarefas.',
-  complete: 'Você concluiu tarefas.',
-  daily_goal: 'Meta diária atingida.',
-  weekly_goal: 'Meta semanal atingida.',
-  overdue: 'Você tem tarefas atrasadas há mais de 4 dias.',
+  complete: 'Você concluiu tarefas',
+  daily_goal: 'Objetivo diário alcançado.',
+  weekly_goal: 'Objetivo semanal alcançado.',
+  overdue: 'Você tem tarefas que estão atrasadas há mais de 4 dias.',
   undo: 'Desfeito.',
 };
 
@@ -52,7 +52,7 @@ function BarChart({ bars, goal }: { bars: Array<{ label: string; value: number }
         );
       })}
       <line x1="0" x2={W} y1={y(goal)} y2={y(goal)} stroke="var(--fg-muted)" strokeDasharray="4 4" />
-      <text x={W - 2} y={y(goal) - 4} textAnchor="end" className="chart-lbl">meta {goal}</text>
+      <text x={W - 2} y={y(goal) - 4} textAnchor="end" className="chart-lbl">objetivo {goal}</text>
     </svg>
   );
 }
@@ -66,7 +66,7 @@ function AreaChart({ points }: { points: Array<{ date: string; points: number }>
   const y = (v: number) => pad + (H - 2 * pad) * (1 - (v - min) / span);
   const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.points).toFixed(1)}`).join(' ');
   return (
-    <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Tendência de Karma nos últimos 30 dias">
+    <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Tendência do Karma nos últimos 30 dias">
       <path d={`${line} L${W} ${H - pad / 2} L0 ${H - pad / 2} Z`} fill="var(--accent)" opacity="0.14" />
       <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinejoin="round" />
       <text x="2" y={y(max) - 6} className="chart-lbl">{max}</text>
@@ -83,16 +83,16 @@ function GoalDialog({ onClose }: { onClose: () => void }) {
   const w = Math.max(0, Math.floor(Number(weekly)));
   const ok = Number.isFinite(d) && Number.isFinite(w) && daily !== '' && weekly !== '';
   return (
-    <Modal onClose={onClose} label="Editar meta">
+    <Modal onClose={onClose} label="Editar objetivo">
       <form onSubmit={(e) => { e.preventDefault(); if (ok) { actions.updateSettings({ dailyGoal: d, weeklyGoal: w }); onClose(); } }}>
-        <div className="dialog-body"><h2 className="dialog-title">Editar meta</h2></div>
+        <div className="dialog-body"><h2 className="dialog-title">Editar objetivo</h2></div>
         <div className="dialog-form">
           <div className="field">
-            <label htmlFor="g-d">Meta diária</label>
+            <label htmlFor="g-d">Objetivo diário</label>
             <input id="g-d" className="input" type="number" min={0} max={999} value={daily} onChange={(e) => setDaily(e.target.value)} autoFocus />
           </div>
           <div className="field">
-            <label htmlFor="g-w">Meta semanal</label>
+            <label htmlFor="g-w">Objetivo semanal</label>
             <input id="g-w" className="input" type="number" min={0} max={9999} value={weekly} onChange={(e) => setWeekly(e.target.value)} />
           </div>
         </div>
@@ -154,13 +154,13 @@ export function Productivity() {
           <section className="card goal-card">
             <Ring value={tab === 'daily' ? todayCount : weekCount} goal={tab === 'daily' ? settings.dailyGoal : settings.weeklyGoal} />
             <div className="goal-info">
-              <div className="card-title">{tab === 'daily' ? 'Meta diária' : 'Meta semanal'}</div>
+              <div className="card-title">{tab === 'daily' ? 'Objetivo diário' : 'Objetivo semanal'}</div>
               <div className="muted">{tab === 'daily' ? 'Concluídas hoje' : 'Concluídas nesta semana'}</div>
               <div className="stats">
                 <div><b>{tab === 'daily' ? daily.current : weekly.current}</b><span>Sequência atual</span></div>
-                <div><b>{tab === 'daily' ? daily.longest : weekly.longest}</b><span>Maior sequência</span></div>
+                <div><b>{tab === 'daily' ? daily.longest : weekly.longest}</b><span>Mais longo</span></div>
               </div>
-              <Button onClick={() => setEditing(true)}>Editar meta</Button>
+              <Button onClick={() => setEditing(true)}>Editar objetivo</Button>
             </div>
           </section>
           <section className="card">
@@ -180,7 +180,7 @@ export function Productivity() {
             </div>
             <label className="check-row">
               <input type="checkbox" checked={settings.vacationMode} onChange={(e) => actions.updateSettings({ vacationMode: e.target.checked })} />
-              <span>Modo férias (pausa metas e sequências)</span>
+              <span>Modo férias (pausa objetivos e sequências)</span>
             </label>
           </section>
         </>
@@ -198,7 +198,7 @@ export function Productivity() {
               <div style={{ width: `${Math.round(progress * 100)}%` }} />
             </div>
             <div className="muted">
-              {next ? `Faltam ${Math.max(next.min - points, 0)} pontos para chegar a ${next.name}.` : 'Você alcançou o nível máximo!'}
+              {next ? `Faltam ${Math.max(next.min - points, 0)} para chegar a ${next.name}` : 'Você dominou os segredos de produtividade do universo!'}
             </div>
             <ul className="level-list">
               {KARMA_LEVELS.map((l) => (
@@ -209,7 +209,7 @@ export function Productivity() {
             </ul>
           </section>
           <section className="card">
-            <div className="card-title">Tendência de Karma</div>
+            <div className="card-title">Tendência do Karma</div>
             <div className="muted">Últimos 30 dias</div>
             <AreaChart points={trend} />
           </section>
