@@ -148,12 +148,13 @@ export function DatePopover({ anchor, due, duration, onSelect, onClose }: {
     return `${when}${d.time ? ` às ${formatTime(d.time, h24)}` : ''}`;
   };
 
-  const quick: Array<{ label: string; icon: IconName; date: string }> = [
-    { label: 'Hoje', icon: 'sun', date: t },
-    { label: 'Amanhã', icon: 'upcoming', date: addDays(t, 1) },
-    ...(weekday(t) >= 1 && weekday(t) <= 3 ? [{ label: 'Mais tarde esta semana', icon: 'clock' as IconName, date: addDays(t, 2) }] : []),
-    { label: 'Este fim de semana', icon: 'calendar', date: nextWeekday(t, 6) },
-    { label: 'Próxima semana', icon: 'move', date: nextWeekday(t, 1) },
+  // Icons and tints follow the app's schedule colors (today green, tomorrow orange, weekend blue, next week purple).
+  const quick: Array<{ label: string; icon: IconName; date: string; tint: string }> = [
+    { label: 'Hoje', icon: 'today', date: t, tint: 'var(--due-today)' },
+    { label: 'Amanhã', icon: 'sun', date: addDays(t, 1), tint: 'var(--due-tomorrow)' },
+    ...(weekday(t) >= 1 && weekday(t) <= 3 ? [{ label: 'Mais tarde esta semana', icon: 'clock' as IconName, date: addDays(t, 2), tint: 'var(--fg-muted)' }] : []),
+    { label: 'Este fim de semana', icon: 'weekend', date: nextWeekday(t, 6), tint: '#246fe0' },
+    { label: 'Próxima semana', icon: 'postpone', date: nextWeekday(t, 1), tint: 'var(--due-week)' },
   ];
 
   const repeatItems: MenuItem[] = [
@@ -205,7 +206,7 @@ export function DatePopover({ anchor, due, duration, onSelect, onClose }: {
             {quick.map((q) => (
               <li key={q.label}>
                 <button type="button" className="pk-item" onClick={() => pickDate(q.date)}>
-                  <Icon name={q.icon} size={16} className="pk-muted" />
+                  <Icon name={q.icon} size={24} style={{ color: q.tint }} />
                   <span className="pk-grow">{q.label}</span>
                   <span className="pk-hint">{weekdayShort(weekday(q.date))}</span>
                 </button>
@@ -219,7 +220,7 @@ export function DatePopover({ anchor, due, duration, onSelect, onClose }: {
                   onClose();
                 }}
               >
-                <Icon name="x" size={16} className="pk-muted" />
+                <Icon name="x" size={24} className="pk-muted" />
                 <span className="pk-grow">Sem data</span>
               </button>
             </li>
