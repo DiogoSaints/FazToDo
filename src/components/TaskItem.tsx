@@ -45,10 +45,11 @@ export function DueChip({ task }: { task: Task }) {
   const cls = task.completedAt ? 'later' : tone(due.date);
   return (
     <span className={`due-chip due-${cls}`}>
-      <Icon name={due.recurrence ? 'repeat' : 'calendar'} size={12} />
+      <Icon name="calendar-14" size={14} />
       {formatRelativeDate(due.date)}
       {due.time && ` ${formatTime(due.time, settings.timeFormat24h)}`}
       {due.time && task.duration ? ` (${formatDuration(task.duration)})` : ''}
+      {due.recurrence && <Icon name="recurring-14" size={14} />}
     </span>
   );
 }
@@ -70,7 +71,7 @@ export function TaskMeta({ task, showProject, interactive = true }: { task: Task
         <DueChip task={task} />
         {task.deadline && (
           <span className={`chip${deadlineLate && !task.completedAt ? ' chip-late' : ''}`} title="Prazo">
-            <Icon name="alert" size={12} />
+            <Icon name="deadline" size={14} />
             {formatRelativeDate(task.deadline)}
           </span>
         )}
@@ -86,25 +87,25 @@ export function TaskMeta({ task, showProject, interactive = true }: { task: Task
                 actions.updateTask(task.id, { collapsed: !task.collapsed });
               }}
             >
-              <Icon name={task.collapsed ? 'chevron-right' : 'chevron-down'} size={12} />
-              <Icon name="subtask" size={12} />
+              <Icon name={task.collapsed ? 'chevron-right-14' : 'chevron-down-14'} size={14} />
+              <Icon name="subtask-14" size={14} />
               {sub.done}/{sub.total}
             </button>
           ) : (
             <span className="chip">
-              <Icon name="subtask" size={12} />
+              <Icon name="subtask-14" size={14} />
               {sub.done}/{sub.total}
             </span>
           ))}
         {comments > 0 && (
           <span className="chip" title="Comentários">
-            <Icon name="comment" size={12} />
+            <Icon name="comment-14" size={14} />
             {comments}
           </span>
         )}
         {task.reminders.length > 0 && (
           <span className="chip" title={`${task.reminders.length} lembrete(s)`}>
-            <Icon name="bell" size={12} />
+            <Icon name="alarm-14" size={14} />
           </span>
         )}
         {labels.map((l) => (
@@ -118,7 +119,7 @@ export function TaskMeta({ task, showProject, interactive = true }: { task: Task
               navigate({ name: 'label', id: l.id });
             }}
           >
-            <Icon name="tag" size={12} />
+            <Icon name="label-14" size={14} />
             {l.name}
           </button>
         ))}
@@ -131,11 +132,11 @@ export function TaskMeta({ task, showProject, interactive = true }: { task: Task
               navigate(project.inbox ? { name: 'inbox' } : { name: 'project', id: project.id });
             }}
           >
-            {project.inbox ? <Icon name="inbox" size={12} /> : <span className="color-dot" style={{ background: colorHex(project.color), width: 8, height: 8 }} />}
             <span className="chip-ellipsis">
               {project.name}
               {section && ` › ${section.name}`}
             </span>
+            {project.inbox ? <Icon name="inbox-14" size={14} /> : <Icon name="project-14" size={14} style={{ color: colorHex(project.color) }} />}
           </button>
         )}
       </div>

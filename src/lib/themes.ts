@@ -48,27 +48,28 @@ export const PRIORITY_COLORS: Record<number, { main: string; soft: string }> = {
   4: { main: 'var(--p4)', soft: 'color-mix(in srgb, var(--p4) 10%, transparent)' },
 };
 
+/** Project/label colors: the app's own palette (meta_*_fill resources), names from its pt strings. */
 export const PROJECT_COLORS: Record<string, { name: string; hex: string }> = {
-  berry_red: { name: 'Vermelho amora', hex: '#b8255f' },
+  berry_red: { name: 'Vermelho cereja', hex: '#b8255f' },
   red: { name: 'Vermelho', hex: '#dc4c3e' },
   orange: { name: 'Laranja', hex: '#f48318' },
-  yellow: { name: 'Amarelo', hex: '#b29104' },
+  yellow: { name: 'Amarelo', hex: '#fecf05' },
   olive_green: { name: 'Verde oliva', hex: '#aeb83a' },
   lime_green: { name: 'Verde limão', hex: '#7ecc48' },
   green: { name: 'Verde', hex: '#369307' },
   mint_green: { name: 'Verde menta', hex: '#52ccb8' },
-  teal: { name: 'Verde-azulado', hex: '#148fad' },
-  sky_blue: { name: 'Azul céu', hex: '#319dc0' },
+  teal: { name: 'Azul petróleo', hex: '#148fad' },
+  sky_blue: { name: 'Azul céu', hex: '#3ab9e2' },
   light_blue: { name: 'Azul claro', hex: '#96c3eb' },
-  blue: { name: 'Azul', hex: '#4180ff' },
+  blue: { name: 'Azul', hex: '#2a67e2' },
   grape: { name: 'Uva', hex: '#692ec2' },
-  violet: { name: 'Violeta', hex: '#ca3fee' },
+  violet: { name: 'Violeta', hex: '#ac30cc' },
   lavender: { name: 'Lavanda', hex: '#eb96c8' },
   magenta: { name: 'Magenta', hex: '#e05095' },
-  salmon: { name: 'Salmão', hex: '#ff8e84' },
+  salmon: { name: 'Salmão', hex: '#c9766f' },
   charcoal: { name: 'Carvão', hex: '#808080' },
   grey: { name: 'Cinza', hex: '#999999' },
-  taupe: { name: 'Taupe', hex: '#cdb9a6' },
+  taupe: { name: 'Taupe', hex: '#ccae96' },
 };
 
 export const colorHex = (key: string): string => PROJECT_COLORS[key]?.hex ?? PROJECT_COLORS.charcoal.hex;

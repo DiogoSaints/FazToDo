@@ -27,15 +27,16 @@ interface NavTab {
   name: string;
   label: string;
   icon: IconName;
+  activeIcon: IconName;
   to?: Route;
   active: (r: Route) => boolean;
 }
 
 const NAV: NavTab[] = [
-  { name: 'today', label: 'Hoje', icon: 'today', to: { name: 'today' }, active: (r) => r.name === 'today' },
-  { name: 'upcoming', label: 'Em breve', icon: 'upcoming', to: { name: 'upcoming' }, active: (r) => r.name === 'upcoming' },
-  { name: 'search', label: 'Buscar', icon: 'search', to: { name: 'search', q: '' }, active: (r) => r.name === 'search' },
-  { name: 'browse', label: 'Navegar', icon: 'menu', active: () => false },
+  { name: 'today', label: 'Hoje', icon: 'today', activeIcon: 'today-fill', to: { name: 'today' }, active: (r) => r.name === 'today' },
+  { name: 'upcoming', label: 'Em breve', icon: 'upcoming', activeIcon: 'upcoming-fill', to: { name: 'upcoming' }, active: (r) => r.name === 'upcoming' },
+  { name: 'search', label: 'Buscar', icon: 'search', activeIcon: 'search', to: { name: 'search', q: '' }, active: (r) => r.name === 'search' },
+  { name: 'browse', label: 'Navegar', icon: 'browse', activeIcon: 'browse', active: () => false },
 ];
 
 function RoutedView({ route }: { route: Route }) {
@@ -170,8 +171,10 @@ export function App() {
         <nav className="bottom-nav" aria-label="Principal">
           {NAV.map((n) => (
             <button key={n.label} type="button" className={n.active(route) ? 'active' : ''} onClick={() => (n.to ? navigate(n.to) : uiActions.setSidebar(true))}>
-              <Icon name={n.icon} size={24} />
-              {n.name === 'today' && todayCount > 0 && <span className="bn-count">{todayCount}</span>}
+              <span className="bn-icon">
+                <Icon name={n.active(route) ? n.activeIcon : n.icon} size={24} />
+                {n.name === 'today' && todayCount > 0 && <span className="bn-count">{todayCount}</span>}
+              </span>
               {n.label}
             </button>
           ))}
