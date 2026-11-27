@@ -168,3 +168,13 @@
 .td-composer { background: var(--bg-window); padding: 8px 8px 16px; }
 .td-composer-input { background: var(--bg-card); }
 .td-comment { background: var(--bg-card); }
+
+/* swipe actions: right = complete (today green), left = schedule (postpone blue) */
+.task-swipe { position: relative; overflow: hidden; border-radius: inherit; }
+.task-swipe-bg { position: absolute; inset: 0; display: none; align-items: center; justify-content: space-between; padding: 0 24px; color: #fff; }
+.task-swipe.right .task-swipe-bg, .task-swipe.left .task-swipe-bg { display: flex; }
+.task-swipe.right .task-swipe-bg { background: var(--due-today); }
+.task-swipe.left .task-swipe-bg { background: #246fe0; }
+.task-swipe.right .task-swipe-bg svg:last-child, .task-swipe.left .task-swipe-bg svg:first-child { visibility: hidden; }
+.task-row { background: var(--bg-card); touch-action: pan-y; }
+.task-node .task-node .task-row { background: none; }

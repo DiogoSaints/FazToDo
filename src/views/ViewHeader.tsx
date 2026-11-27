@@ -29,7 +29,7 @@ export interface ViewHeaderProps {
   icon?: ReactNode;
   /** Key in settings.viewOptions; when set, the "Exibição" button is shown. */
   optionsKey?: string;
-  /** Project layout switch (Lista/Quadro). */
+  /** Project layout switch (Lista/Painel). */
   layout?: { value: 'list' | 'board'; onChange: (v: 'list' | 'board') => void };
   /** Overflow (⋯) menu items. */
   menuItems?: MenuItem[];
@@ -45,7 +45,7 @@ function DisplayPopover({ anchor, optionsKey, layout, onClose }: { anchor: HTMLE
           <div className="vo-block">
             <div className="vo-title">Layout</div>
             <div className="vo-seg" role="radiogroup" aria-label="Layout">
-              {([['list', 'Lista', 'list'], ['board', 'Quadro', 'board']] as const).map(([v, label, icon]) => (
+              {([['list', 'Lista', 'list'], ['board', 'Painel', 'board']] as const).map(([v, label, icon]) => (
                 <button key={v} type="button" role="radio" aria-checked={layout.value === v} className={`vo-seg-btn${layout.value === v ? ' on' : ''}`} onClick={() => layout.onChange(v)}>
                   <Icon name={icon} size={16} /> {label}
                 </button>

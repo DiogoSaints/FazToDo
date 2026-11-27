@@ -151,7 +151,7 @@ export function DatePopover({ anchor, due, duration, onSelect, onClose }: {
   const quick: Array<{ label: string; icon: IconName; date: string }> = [
     { label: 'Hoje', icon: 'sun', date: t },
     { label: 'Amanhã', icon: 'upcoming', date: addDays(t, 1) },
-    ...(weekday(t) >= 1 && weekday(t) <= 3 ? [{ label: 'Mais tarde nesta semana', icon: 'clock' as IconName, date: addDays(t, 2) }] : []),
+    ...(weekday(t) >= 1 && weekday(t) <= 3 ? [{ label: 'Mais tarde esta semana', icon: 'clock' as IconName, date: addDays(t, 2) }] : []),
     { label: 'Este fim de semana', icon: 'calendar', date: nextWeekday(t, 6) },
     { label: 'Próxima semana', icon: 'move', date: nextWeekday(t, 1) },
   ];

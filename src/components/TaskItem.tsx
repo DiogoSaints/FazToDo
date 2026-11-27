@@ -144,6 +144,8 @@ export function TaskMeta({ task, showProject, interactive = true }: { task: Task
   );
 }
 
+const SWIPE_COMMIT = 90;
+
 type RowPopover = { kind: 'menu' | 'date' | 'move'; el: HTMLElement };
 
 export function TaskItem({ node, depth = 0, showProject, sortable, hideSubtasks }: { node: TaskNode; depth?: number; showProject?: boolean; sortable?: boolean; hideSubtasks?: boolean }) {
@@ -155,6 +157,8 @@ export function TaskItem({ node, depth = 0, showProject, sortable, hideSubtasks 
   const [dragging, setDragging] = useState(false);
   const [pop, setPop] = useState<RowPopover | null>(null);
   const rowRef = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ x: number; y: number; active: boolean } | null>(null);
+  const [dx, setDx] = useState(0);
   const done = !!task.completedAt;
 
   if (editing) {
@@ -213,19 +217,57 @@ export function TaskItem({ node, depth = 0, showProject, sortable, hideSubtasks 
         if (actions.duplicateTask(task.id)) uiActions.toast('Tarefa duplicada');
       },
     },
-    { label: 'Definir data', icon: 'calendar', onClick: () => pop && setPop({ kind: 'date', el: pop.el }) },
-    { label: 'Mover para…', icon: 'move', onClick: () => pop && setPop({ kind: 'move', el: pop.el }) },
+    { label: 'Agendar', icon: 'calendar', onClick: () => pop && setPop({ kind: 'date', el: pop.el }) },
+    { label: 'Mover para...', icon: 'move', onClick: () => pop && setPop({ kind: 'move', el: pop.el }) },
     { divider: true, label: '' },
     { label: 'Excluir', icon: 'trash', danger: true, onClick: () => void deleteTaskWithConfirm(task) },
   ];
+
+  // Swipe right = complete, swipe left = schedule (the app's default swipe actions).
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse' || (e.target as HTMLElement).closest('button, input, a, .task-handle')) return;
+    swipe.current = { x: e.clientX, y: e.clientY, active: false };
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const s0 = swipe.current;
+    if (!s0) return;
+    const mx = e.clientX - s0.x;
+    if (!s0.active) {
+      if (Math.abs(e.clientY - s0.y) > 10) swipe.current = null;
+      else if (Math.abs(mx) > 12) {
+        s0.active = true;
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+    }
+    if (s0.active) setDx(Math.max(-140, Math.min(140, mx)));
+  };
+  const onPointerEnd = () => {
+    const s0 = swipe.current;
+    swipe.current = null;
+    const final = dx;
+    setDx(0);
+    if (!s0?.active) return;
+    if (final > SWIPE_COMMIT) onCheck();
+    else if (final < -SWIPE_COMMIT && rowRef.current) setPop({ kind: 'date', el: rowRef.current });
+  };
 
   const openPop = (kind: RowPopover['kind']) => (e: React.MouseEvent<HTMLElement>) => setPop({ kind, el: e.currentTarget });
   const showChildren = !hideSubtasks && !task.collapsed && (children.length > 0 || addingSub);
 
   return (
     <div className="task-node" role="listitem">
+      <div className={`task-swipe${dx > 0 ? ' right' : dx < 0 ? ' left' : ''}`}>
+        <div className="task-swipe-bg" aria-hidden="true">
+          <Icon name="check" size={24} />
+          <Icon name="calendar" size={24} />
+        </div>
       <div
         ref={rowRef}
+        style={dx ? { transform: `translateX(${dx}px)` } : undefined}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
         className={`task-row${done ? ' done' : ''}${completing ? ' completing' : ''}${dragging ? ' dragging' : ''}${dropBefore ? ' drop-before' : ''}`}
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
@@ -254,6 +296,7 @@ export function TaskItem({ node, depth = 0, showProject, sortable, hideSubtasks 
         <button type="button" className={`icon-btn task-more${pop ? ' open' : ''}`} aria-label="Mais ações" title="Mais ações" aria-haspopup="menu" onClick={openPop('menu')}>
           <Icon name="more" size={18} />
         </button>
+      </div>
       </div>
 
       {showChildren && (

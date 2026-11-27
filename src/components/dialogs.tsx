@@ -123,7 +123,7 @@ function ProjectDialog({ projectId, parentId, onClose }: { projectId?: string; p
       <div className="field">
         <span className="field-label">Layout</span>
         <div className="seg" role="radiogroup" aria-label="Layout">
-          {([['list', 'Lista'], ['board', 'Quadro']] as const).map(([v, l]) => (
+          {([['list', 'Lista'], ['board', 'Painel']] as const).map(([v, l]) => (
             <button key={v} type="button" role="radio" aria-checked={layout === v} className={layout === v ? 'on' : ''} onClick={() => setLayout(v)}>{l}</button>
           ))}
         </div>

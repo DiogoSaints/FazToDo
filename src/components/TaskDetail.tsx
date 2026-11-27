@@ -207,7 +207,7 @@ function DetailBody({ task }: { task: Task }) {
           </button>
           <button type="button" className="te-chip" onClick={open('project')}>
             <Icon name="move" size={14} />
-            Mover para…
+            Mover para...
           </button>
         </div>
       </div>
