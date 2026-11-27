@@ -18,9 +18,9 @@ export function PriorityPopover({ anchor, value, onSelect, onClose }: { anchor: 
                 onClose();
               }}
             >
-              <Icon name="flag" size={16} style={{ color: PRIORITY_COLORS[p].main }} />
-              <span className="pk-grow">{p === 4 ? 'Sem prioridade' : `Prioridade ${p}`}</span>
-              {p === value && <Icon name="check" size={15} />}
+              <Icon name="flag-fill" size={24} style={{ color: PRIORITY_COLORS[p].main }} />
+              <span className="pk-grow">Prioridade {p}</span>
+              {p === value && <Icon name="check" size={24} />}
             </button>
           </li>
         ))}
