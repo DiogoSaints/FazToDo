@@ -60,15 +60,15 @@
 .te-box { display: grid; gap: 2px; }
 .te-field { position: relative; }
 .te-input, .te-overlay {
-  display: block; width: 100%; margin: 0; padding: 4px 0; border: 0; font: inherit; font-size: 16px; font-weight: 500; line-height: 24px;
+  display: block; width: 100%; margin: 0; padding: 4px 0; border: 0; font: inherit; font-size: 20px; font-weight: 500; line-height: 28px;
   white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; letter-spacing: normal;
 }
 .te-input { position: relative; resize: none; overflow: hidden; outline: none; background: transparent; min-height: 32px; }
 .te-input.live { color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--fg); }
 .te-input::placeholder { color: var(--fg-muted); -webkit-text-fill-color: var(--fg-muted); font-weight: 400; }
 .te-overlay { position: absolute; inset: 0; pointer-events: none; color: var(--fg); }
-.hl { color: var(--fg); background: color-mix(in srgb, var(--accent) 16%, transparent); border-radius: 4px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent); }
-.te-desc { display: block; width: 100%; padding: 2px 0; border: 0; outline: none; resize: none; overflow: hidden; background: transparent; font-size: 13px; line-height: 20px; min-height: 24px; }
+.hl { color: var(--fg); background: var(--hl); border-radius: 4px; box-shadow: 0 0 0 4px var(--hl); }
+.te-desc { display: block; width: 100%; padding: 2px 0; border: 0; outline: none; resize: none; overflow: hidden; background: transparent; font-size: 16px; line-height: 24px; min-height: 24px; }
 .te-desc::placeholder { color: var(--fg-muted); }
 .te-chips { display: flex; flex-wrap: nowrap; gap: 8px; padding: 8px 0 2px; overflow-x: auto; scrollbar-width: none; }
 .te-chips::-webkit-scrollbar { display: none; }
@@ -142,3 +142,8 @@
 .td-composer-send { width: 44px; height: 44px; border-radius: 50%; color: var(--accent); }
 .td-composer-send:disabled { color: var(--fg-muted); }
 .te-input, .te-input:focus { border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+
+/* Quick Add is a floating card: 8dp margins, 32dp radius, 16dp padding (fragment_quick_add_item). */
+.modal.quick-add { width: calc(100% - 16px); margin: 0 8px 8px; border-radius: 32px; padding: 8px 0 0; }
+.quick-add .sheet-grip { display: none; }
+.te-input:focus-visible, .te-desc:focus-visible, .td-title:focus-visible, .td-desc:focus-visible, .td-composer-input:focus-visible { outline: none; }

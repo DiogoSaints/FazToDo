@@ -41,6 +41,7 @@ const themes = prefixes.map((p) => {
     fgMuted: get(p, 'display_secondary_idle_tint'),
     fgFaint: get(p, 'display_tertiary_idle_tint'),
     divider: get(p, 'divider_primary'),
+    highlight: get(p, 'display_accent_secondary_fill'),
     today: get(p, 'schedule_today_tint'),
     tomorrow: get(p, 'schedule_tomorrow_tint'),
     nextWeek: get(p, 'schedule_next_week_tint'),
@@ -74,6 +75,8 @@ export interface Palette {
   fgMuted: string;
   fgFaint: string;
   divider: string;
+  /** Background of tokens recognised in Quick Add (display accent secondary fill). */
+  highlight: string;
   today: string;
   tomorrow: string;
   nextWeek: string;

@@ -25,6 +25,7 @@ export function applyTheme(t: Theme): void {
     '--fg-muted': t.fgMuted,
     '--fg-faint': t.fgFaint,
     '--border': t.divider,
+    '--hl': t.highlight,
     '--due-today': t.today,
     '--due-tomorrow': t.tomorrow,
     '--due-week': t.nextWeek,
